@@ -11,6 +11,31 @@ import { splitEvenly } from "./money.js";
  */
 export const SPLIT_TYPES = ["equal", "exact", "percent", "shares"];
 
+/** Renders an interactive decorative element alongside the main header title. */
+export function renderDecorativeHeaderElement(container) {
+  if (!container) return;
+  const badge = document.createElement("button");
+  badge.className = "quik-split-decorative-badge";
+  badge.setAttribute("aria-label", "Interactive split badge");
+  badge.textContent = "✨";
+
+  const triggerAnimation = () => {
+    badge.classList.add("animate-bounce");
+    setTimeout(() => badge.classList.remove("animate-bounce"), 1000);
+  };
+
+  badge.addEventListener("click", triggerAnimation);
+  badge.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      triggerAnimation();
+    }
+  });
+
+  container.appendChild(badge);
+  return badge;
+}
+
 /**
  * Divide `total` in proportion to `weights` so the parts sum EXACTLY to the
  * total. Each part is rounded down, then the units left over are handed out by
